@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f6fa;
+        }
+        .note-card:hover {
+    transform: translateY(-3px);
+}
+
+.note-card button:hover {
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-left h1 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+        
+        .header-right {
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-info {
+            font-size: 1.1em;
+        }
+        
+        .profile-icon {
+            color: white;
+            text-decoration: none;
+            font-size: 1.8em;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .profile-icon:hover {
+            transform: scale(1.2);
+        }
+        
+        .btn-logout {
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-logout:hover {
+            background-color: white;
+            color: #667eea;
+        }
+        
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: #2c3e50;
+            text-decoration: none;
+            padding: 18px 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        nav a:hover {
+            background-color: #f8f9fa;
+            border-bottom-color: #667eea;
+        }
+        
+        nav a.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .course-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        
+        .course-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .course-card p {
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background-color: rgba(255,255,255,0.3);
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin: 5px 5px 0 0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .btn-drop {
+            background-color: #e74c3c;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+        
+        .btn-drop:hover {
+            background-color: #c0392b;
+        }
+        
+        .status-enrolled {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .status-dropped {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <h1>🎓 Student Dashboard</h1>
+            <p>Welcome back!</p>
+        </div>
+        <div class="header-right">
+            <div class="user-info" id="userName">Loading...</div>
+            <a href="profile.html" class="profile-icon" title="My Profile">👤</a>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </header>
+    
+    <nav>
+        <a href="#" onclick="showSection('dashboard')" class="active">Dashboard</a>
+        <a href="#" onclick="showSection('courses')">Browse Courses</a>
+        <a href="#" onclick="showSection('my-courses')">My Courses</a>
+        <a href="#" onclick="showSection('register')">Register</a>
+        <a href="#" onclick="showSection('transcript')">Transcript</a>
+        <a href="#" onclick="showSection('notes')">Course Notes</a>
+
+    </nav>
+    
+    <div class="container">
+        <section id="dashboard" class="section active">
+            <h2>Dashboard Overview</h2>
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">
+                    <h3 id="statEnrolled">0</h3>
+                    <p>Enrolled Courses</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="statCredits">0</h3>
+                    <p>Total Credits</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="statGPA">0.00</h3>
+                    <p>Current GPA</p>
+                </div>
+            </div>
+            <h3 style="margin-top: 30px; color: #2c3e50;">Recent Activity</h3>
+            <div id="recentActivity"></div>
+        </section>
+        
+        <section id="courses" class="section">
+            <h2>Available Courses</h2>
+            <div id="coursesLoading" class="loading">Loading courses...</div>
+            <div id="coursesList" class="course-grid"></div>
+        </section>
+        
+        <section id="my-courses" class="section">
+            <h2>My Registered Courses</h2>
+            <div id="myCoursesLoading" class="loading">Loading your courses...</div>
+            <div id="myCoursesContent"></div>
+        </section>
+        
+        <section id="register" class="section">
+            <h2>Register for a Course</h2>
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="courseSelect">Select Course *</label>
+                    <select id="courseSelect" required>
+                        <option value="">-- Select a Course --</option>
+                    </select>
+                </div>
+                
+                <div id="courseDetails" style="display: none; padding: 20px; background: #f8f9fa; border-radius: 8px; margin: 20px 0;">
+                    <h3 style="color: #2c3e50; margin-bottom: 15px;">Course Details</h3>
+                    <div id="courseDetailsContent"></div>
+                </div>
+                
+                <div id="prerequisitesInfo" style="display: none; padding: 15px; background-color: #fff3cd; border-radius: 8px; margin: 15px 0;">
+                    <strong style="color: #856404;">⚠️ Prerequisites Required:</strong>
+                    <ul id="prerequisitesList" style="margin-top: 10px; padding-left: 20px;"></ul>
+                </div>
+                
+                <button type="submit">Submit Registration</button>
+            </form>
+            <div id="registerMessage"></div>
+        </section>
+        
+        <section id="transcript" class="section">
+            <h2>Academic Transcript</h2>
+            <div id="transcriptLoading" class="loading">Loading transcript...</div>
+            <div id="transcriptContent"></div>
+        </section>
+        <section id="notes" class="section">
+    <h2>📚 Course Notes</h2>
+    
+    <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 25px;">
+        <div class="form-group" style="margin-bottom: 0;">
+            <label for="filterCourse">Filter by Course</label>
+            <select id="filterCourse" onchange="filterNotesByCourse()">
+                <option value="">All Courses</option>
+            </select>
+        </div>
+    </div>
+    
+    <div id="notesStudentLoading" class="loading">Loading notes...</div>
+    <div id="notesStudentContent"></div>
+</section>
+    </div>
+    
+    <script>
+        const API_URL = 'http://localhost:5500';
+        let userEmail = localStorage.getItem('userEmail');
+        let userName = localStorage.getItem('userName');
+        let allCourses = [];
+        
+        // Check if logged in
+        if (!userEmail || localStorage.getItem('userRole') !== 'student') {
+            window.location.href = 'index.html';
+        }
+        
+        // Display user name
+        document.getElementById('userName').textContent = `👤 ${userName}`;
+        
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+    
+    if (sectionId === 'dashboard') loadDashboard();
+    if (sectionId === 'courses') loadCourses();
+    if (sectionId === 'my-courses') loadMyRegistrations();
+    if (sectionId === 'register') {
+        loadCourses();
+    }
+    if (sectionId === 'transcript') loadTranscript();
+    
+    // ADD THIS LINE - This was missing!
+    if (sectionId === 'notes') loadStudentNotes();
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.clear();
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // Load Dashboard
+        async function loadDashboard() {
+            try {
+                const response = await fetch(`${API_URL}/student-registrations/${userEmail}`);
+                const registrations = await response.json();
+                
+                const enrolled = registrations.filter(r => r.status === 'Enrolled').length;
+                document.getElementById('statEnrolled').textContent = enrolled;
+                
+                // Get transcript for GPA
+                const transcriptRes = await fetch(`${API_URL}/transcript/${userEmail}`);
+                const transcript = await transcriptRes.json();
+                document.getElementById('statGPA').textContent = transcript.gpa || '0.00';
+                document.getElementById('statCredits').textContent = transcript.totalCredits || 0;
+                
+                // Recent activity
+                const activityDiv = document.getElementById('recentActivity');
+                if (registrations.length > 0) {
+                    const recent = registrations.slice(0, 5);
+                    activityDiv.innerHTML = `
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Course</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${recent.map(r => `
+                                    <tr>
+                                        <td><strong>${r.code}</strong> - ${r.name}</td>
+                                        <td class="status-${r.status.toLowerCase()}">${r.status}</td>
+                                        <td>${new Date(r.registration_date).toLocaleDateString()}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                } else {
+                    activityDiv.innerHTML = '<p style="text-align: center; color: #7f8c8d; padding: 20px;">No activity yet. Register for a course to get started!</p>';
+                }
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+        
+        // Load Courses
+        async function loadCourses() {
+            try {
+                const response = await fetch(`${API_URL}/courses`);
+                allCourses = await response.json();
+                
+                document.getElementById('coursesLoading').style.display = 'none';
+                const container = document.getElementById('coursesList');
+                const selectBox = document.getElementById('courseSelect');
+                
+                container.innerHTML = '';
+                selectBox.innerHTML = '<option value="">-- Select a Course --</option>';
+                
+                allCourses.forEach(course => {
+                    const card = document.createElement('div');
+                    card.className = 'course-card';
+                    card.onclick = () => showCourseModal(course);
+                    card.innerHTML = `
+                        <h3>${course.code}</h3>
+                        <p><strong>${course.name}</strong></p>
+                        <p>${course.description || 'No description available'}</p>
+                        <span class="badge">${course.credits} Credits</span>
+                        <span class="badge">${course.dept_name || 'General'}</span>
+                    `;
+                    container.appendChild(card);
+                    
+                    const option = document.createElement('option');
+                    option.value = course.code;
+                    option.textContent = `${course.code} - ${course.name}`;
+                    selectBox.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading courses:', error);
+                document.getElementById('coursesLoading').innerHTML = '❌ Error loading courses';
+            }
+        }
+        
+        function showCourseModal(course) {
+            alert(`${course.code} - ${course.name}\n\nCredits: ${course.credits}\nDepartment: ${course.dept_name || 'N/A'}\n\n${course.description || 'No description available'}`);
+        }
+        
+        // Course Select Change
+        document.getElementById('courseSelect').addEventListener('change', async (e) => {
+            const courseCode = e.target.value;
+            const detailsDiv = document.getElementById('courseDetails');
+            const detailsContent = document.getElementById('courseDetailsContent');
+            const prereqDiv = document.getElementById('prerequisitesInfo');
+            const prereqList = document.getElementById('prerequisitesList');
+            
+            if (!courseCode) {
+                detailsDiv.style.display = 'none';
+                prereqDiv.style.display = 'none';
+                return;
+            }
+            
+            const course = allCourses.find(c => c.code === courseCode);
+            if (course) {
+                detailsDiv.style.display = 'block';
+                detailsContent.innerHTML = `
+                    <p><strong>Course Name:</strong> ${course.name}</p>
+                    <p><strong>Credits:</strong> ${course.credits}</p>
+                    <p><strong>Department:</strong> ${course.dept_name || 'N/A'}</p>
+                    <p><strong>Description:</strong> ${course.description || 'No description'}</p>
+                `;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/prerequisites/${courseCode}`);
+                const prerequisites = await response.json();
+                
+                if (prerequisites.length > 0) {
+                    prereqDiv.style.display = 'block';
+                    prereqList.innerHTML = prerequisites.map(p => 
+                        `<li style="color: #856404; margin: 5px 0;">${p.required_course_code} - ${p.required_course_name} (Min Grade: ${p.min_grade})</li>`
+                    ).join('');
+                } else {
+                    prereqDiv.style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Error checking prerequisites:', error);
+            }
+        });
+        
+        // Handle Registration
+        document.getElementById('registrationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const courseSelect = document.getElementById('courseSelect').value;
+            
+            try {
+                const response = await fetch(`${API_URL}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        studentName: userName,
+                        studentEmail: userEmail,
+                        courseSelect 
+                    })
+                });
+                
+                const message = await response.text();
+                const messageDiv = document.getElementById('registerMessage');
+                
+                if (response.ok) {
+                    messageDiv.className = 'message success';
+                    messageDiv.textContent = message;
+                    e.target.reset();
+                    document.getElementById('courseDetails').style.display = 'none';
+                    document.getElementById('prerequisitesInfo').style.display = 'none';
+                } else {
+                    messageDiv.className = 'message error';
+                    messageDiv.textContent = 'Error: ' + message;
+                }
+            } catch (error) {
+                document.getElementById('registerMessage').className = 'message error';
+                document.getElementById('registerMessage').textContent = '❌ Could not connect to server';
+            }
+        });
+        
+        // Load My Registrations
+        async function loadMyRegistrations() {
+            document.getElementById('myCoursesLoading').style.display = 'block';
+            document.getElementById('myCoursesContent').innerHTML = '';
+            
+            try {
+                const response = await fetch(`${API_URL}/student-registrations/${userEmail}`);
+                const registrations = await response.json();
+                
+                document.getElementById('myCoursesLoading').style.display = 'none';
+                const container = document.getElementById('myCoursesContent');
+                
+                if (registrations.length === 0) {
+                    container.innerHTML = '<p style="text-align: center; color: #7f8c8d; padding: 40px;">No courses registered yet.</p>';
+                    return;
+                }
+                
+                container.innerHTML = `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Course Code</th>
+                                <th>Course Name</th>
+                                <th>Registration Date</th>
+                                <th>Status</th>
+                                <th>Grade</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${registrations.map(reg => `
+                                <tr>
+                                    <td><strong>${reg.code}</strong></td>
+                                    <td>${reg.name}</td>
+                                    <td>${new Date(reg.registration_date).toLocaleDateString()}</td>
+                                    <td class="status-${reg.status.toLowerCase()}">${reg.status}</td>
+                                    <td><strong>${reg.grade || 'N/A'}</strong></td>
+                                    <td>
+                                        ${reg.status === 'Enrolled' ? 
+                                            `<button class="btn-drop" onclick="dropCourse(${reg.id})">Drop</button>` : 
+                                            '-'}
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } catch (error) {
+                console.error('Error loading registrations:', error);
+                document.getElementById('myCoursesLoading').innerHTML = '❌ Error loading courses';
+            }
+        }
+        
+        // Drop Course
+        async function dropCourse(registrationId) {
+            if (!confirm('Are you sure you want to drop this course?')) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/drop-course/${registrationId}`, {
+                    method: 'DELETE'
+                });
+                
+                if (response.ok) {
+                    alert('✅ Course dropped successfully');
+                    loadMyRegistrations();
+                    loadDashboard();
+                } else {
+                    alert('❌ Error dropping course');
+                }
+            } catch (error) {
+                console.error('Error dropping course:', error);
+                alert('❌ Could not connect to server');
+            }
+        }
+        
+        // Load Transcript
+        async function loadTranscript() {
+            document.getElementById('transcriptLoading').style.display = 'block';
+            document.getElementById('transcriptContent').innerHTML = '';
+            
+            try {
+                const response = await fetch(`${API_URL}/transcript/${userEmail}`);
+                const data = await response.json();
+                
+                document.getElementById('transcriptLoading').style.display = 'none';
+                const container = document.getElementById('transcriptContent');
+                
+                if (data.courses.length === 0) {
+                    container.innerHTML = '<p style="text-align: center; color: #7f8c8d; padding: 40px;">No completed courses yet.</p>';
+                    return;
+                }
+                
+                container.innerHTML = `
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>${data.gpa}</h3>
+                            <p>GPA</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>${data.totalCredits}</h3>
+                            <p>Total Credits</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>${data.courses.length}</h3>
+                            <p>Courses Completed</p>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Course Code</th>
+                                <th>Course Name</th>
+                                <th>Credits</th>
+                                <th>Grade</th>
+                                <th>Grade Points</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${data.courses.map(course => `
+                                <tr>
+                                    <td><strong>${course.code}</strong></td>
+                                    <td>${course.course_name}</td>
+                                    <td>${course.credits}</td>
+                                    <td><strong style="color: #27ae60;">${course.grade || 'N/A'}</strong></td>
+                                    <td>${course.grade_points || 'N/A'}</td>
+                                    <td>${new Date(course.registration_date).toLocaleDateString()}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } catch (error) {
+                console.error('Error loading transcript:', error);
+                document.getElementById('transcriptLoading').innerHTML = '❌ Error loading transcript';
+            }
+        }
+        
+        // Initial load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadDashboard();
+        });
+        async function loadStudentNotes() {
+    try {
+        // First get student's enrolled courses
+        const regResponse = await fetch(`${API_URL}/student-registrations/${userEmail}`);
+        const registrations = await regResponse.json();
+        
+        const enrolledCourses = registrations
+            .filter(r => r.status === 'Enrolled' || r.status === 'Completed')
+            .map(r => r.code);
+        
+        // Populate filter dropdown
+        const filterSelect = document.getElementById('filterCourse');
+        filterSelect.innerHTML = '<option value="">All Courses</option>';
+        
+        // Get all courses for the dropdown
+        const coursesResponse = await fetch(`${API_URL}/courses`);
+        const allCourses = await coursesResponse.json();
+        
+        const enrolledCourseDetails = allCourses.filter(c => enrolledCourses.includes(c.code));
+        enrolledCourseDetails.forEach(course => {
+            const option = document.createElement('option');
+            option.value = course.code;
+            option.textContent = `${course.code} - ${course.name}`;
+            filterSelect.appendChild(option);
+        });
+        
+        // Get all notes for enrolled courses
+        const notesPromises = enrolledCourses.map(code => 
+            fetch(`${API_URL}/course-notes/${code}`).then(r => r.json())
+        );
+        
+        const notesArrays = await Promise.all(notesPromises);
+        const allNotes = notesArrays.flat();
+        
+        // Store for filtering
+        window.studentNotes = allNotes;
+        window.enrolledCourseDetails = enrolledCourseDetails;
+        
+        displayStudentNotes(allNotes);
+        
+    } catch (error) {
+        console.error('Error loading notes:', error);
+        document.getElementById('notesStudentLoading').innerHTML = '❌ Error loading notes';
+    }
+}
+
+// Display student notes
+function displayStudentNotes(notes) {
+    document.getElementById('notesStudentLoading').style.display = 'none';
+    const container = document.getElementById('notesStudentContent');
+    
+    if (notes.length === 0) {
+        container.innerHTML = '<p style="text-align: center; color: #7f8c8d; padding: 40px;">No notes available for your enrolled courses.</p>';
+        return;
+    }
+    
+    // Group notes by course
+    const notesByCourse = notes.reduce((acc, note) => {
+        if (!acc[note.course_code]) {
+            acc[note.course_code] = [];
+        }
+        acc[note.course_code].push(note);
+        return acc;
+    }, {});
+    
+    let html = '';
+    
+    Object.keys(notesByCourse).forEach(courseCode => {
+        const courseNotes = notesByCourse[courseCode];
+        const courseDetail = window.enrolledCourseDetails.find(c => c.code === courseCode);
+        
+        html += `
+            <div class="course-notes-group" data-course="${courseCode}" style="margin-bottom: 30px;">
+                <h3 style="color: #667eea; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #667eea;">
+                    ${courseCode} ${courseDetail ? '- ' + courseDetail.name : ''}
+                </h3>
+                <div class="notes-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+                    ${courseNotes.map(note => `
+                        <div class="note-card" style="background: white; border: 2px solid #e0e0e0; border-radius: 12px; padding: 20px; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.borderColor='#667eea'; this.style.boxShadow='0 4px 15px rgba(102, 126, 234, 0.2)'" onmouseout="this.style.borderColor='#e0e0e0'; this.style.boxShadow='none'">
+                            <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                                <span style="font-size: 2.5em; margin-right: 15px;">${getFileIcon(note.file_type)}</span>
+                                <div style="flex: 1;">
+                                    <h4 style="color: #2c3e50; margin-bottom: 5px;">${note.title}</h4>
+                                    <small style="color: #7f8c8d;">${note.file_name}</small>
+                                </div>
+                            </div>
+                            
+                            ${note.description ? `<p style="color: #7f8c8d; font-size: 0.9em; margin-bottom: 15px; line-height: 1.5;">${note.description}</p>` : ''}
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid #e0e0e0;">
+                                <div style="font-size: 0.85em; color: #7f8c8d;">
+                                    <div>${formatFileSize(note.file_size)}</div>
+                                    <div>${new Date(note.upload_date).toLocaleDateString()}</div>
+                                </div>
+                                <button onclick="downloadStudentNote(${note.note_id}, '${note.file_name}')" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                                    📥 Download
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    });
+    
+    container.innerHTML = html;
+}
+
+// Get file icon based on file type
+function getFileIcon(fileType) {
+    if (fileType.includes('pdf')) return '📄';
+    if (fileType.includes('word') || fileType.includes('document')) return '📝';
+    if (fileType.includes('presentation') || fileType.includes('powerpoint')) return '📊';
+    if (fileType.includes('text')) return '📃';
+    if (fileType.includes('zip') || fileType.includes('rar') || fileType.includes('compressed')) return '📦';
+    return '📎';
+}
+
+// Format file size (same as admin)
+function formatFileSize(bytes) {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+}
+
+// Download note
+function downloadStudentNote(noteId, fileName) {
+    window.open(`${API_URL}/download-note/${noteId}`, '_blank');
+}
+
+// Filter notes by course
+function filterNotesByCourse() {
+    const selectedCourse = document.getElementById('filterCourse').value;
+    
+    if (selectedCourse === '') {
+        // Show all notes
+        displayStudentNotes(window.studentNotes);
+    } else {
+        // Filter by selected course
+        const filtered = window.studentNotes.filter(note => note.course_code === selectedCourse);
+        displayStudentNotes(filtered);
+    }
+}
+
+// Update showSection function to include notes
+// Modify the existing showSection function by adding this condition:
+if (sectionId === 'notes') loadStudentNotes();
+</script>
+</body>
+</html>

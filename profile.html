@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f6fa;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-left h1 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+        
+        .btn-back {
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-back:hover {
+            background-color: white;
+            color: #667eea;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .profile-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            margin: 0 auto 20px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .profile-header h2 {
+            color: #2c3e50;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .profile-role {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .profile-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .info-item {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        
+        .info-value {
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+        
+        .edit-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-edit {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            margin-right: 10px;
+        }
+        
+        .btn-cancel {
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        #editForm {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <h1>👤 My Profile</h1>
+        </div>
+        <a href="#" class="btn-back" onclick="goBack()">← Back to Dashboard</a>
+    </header>
+    
+    <div class="container">
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="profile-avatar" id="profileAvatar">👤</div>
+                <h2 id="profileName">Loading...</h2>
+                <span class="profile-role" id="profileRole">Student</span>
+            </div>
+            
+            <div id="profileView">
+                <div class="profile-info" id="profileInfo"></div>
+                
+                <div class="edit-section">
+                    <button class="btn-edit" onclick="showEditForm()">✏️ Edit Profile</button>
+                </div>
+            </div>
+            
+            <div id="editForm">
+                <h3 style="color: #2c3e50; margin-bottom: 20px;">Edit Your Information</h3>
+                <form id="updateProfileForm">
+                    <div class="form-group">
+                        <label for="editName">Full Name *</label>
+                        <input type="text" id="editName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editEmail">Email Address *</label>
+                        <input type="email" id="editEmail" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editPhone">Phone Number</label>
+                        <input type="tel" id="editPhone">
+                    </div>
+                    
+                    <div class="form-group" id="officeGroup" style="display: none;">
+                        <label for="editOffice">Office Location</label>
+                        <input type="text" id="editOffice">
+                    </div>
+                    
+                    <button type="submit">💾 Save Changes</button>
+                    <button type="button" class="btn-cancel" onclick="cancelEdit()">✖️ Cancel</button>
+                </form>
+                <div id="updateMessage"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const API_URL = 'http://localhost:5500';
+        let userEmail = localStorage.getItem('userEmail');
+        let userRole = localStorage.getItem('userRole');
+        let userName = localStorage.getItem('userName');
+        let userId = localStorage.getItem('userId');
+        let userPhone = localStorage.getItem('userPhone');
+        
+        // Check if logged in
+        if (!userEmail || !userRole) {
+            window.location.href = 'index.html';
+        }
+        
+        function goBack() {
+            if (userRole === 'student') {
+                window.location.href = 'student.html';
+            } else {
+                window.location.href = 'admin.html';
+            }
+        }
+        
+        async function loadProfile() {
+            document.getElementById('profileName').textContent = userName;
+            document.getElementById('profileRole').textContent = userRole === 'student' ? 'Student' : 'Administrator';
+            
+            // Set avatar initial
+            const initial = userName.charAt(0).toUpperCase();
+            document.getElementById('profileAvatar').textContent = initial;
+            
+            try {
+                const endpoint = userRole === 'student' 
+                    ? `${API_URL}/student-profile/${userEmail}`
+                    : `${API_URL}/admin-profile/${userEmail}`;
+                
+                const response = await fetch(endpoint);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    displayProfile(data);
+                    populateEditForm(data);
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+            }
+        }
+        
+        function displayProfile(data) {
+            const infoDiv = document.getElementById('profileInfo');
+            
+            if (userRole === 'student') {
+                infoDiv.innerHTML = `
+                    <div class="info-item">
+                        <div class="info-label">Student ID</div>
+                        <div class="info-value">${data.id || 'N/A'}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Email</div>
+                        <div class="info-value">${data.email}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Phone</div>
+                        <div class="info-value">${data.phone || 'Not provided'}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Enrollment Date</div>
+                        <div class="info-value">${data.enrollment_date ? new Date(data.enrollment_date).toLocaleDateString() : 'N/A'}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Status</div>
+                        <div class="info-value">${data.status || 'Active'}</div>
+                    </div>
+                `;
+            } else {
+                document.getElementById('officeGroup').style.display = 'block';
+                infoDiv.innerHTML = `
+                    <div class="info-item">
+                        <div class="info-label">Admin ID</div>
+                        <div class="info-value">${data.admin_id || 'N/A'}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Email</div>
+                        <div class="info-value">${data.email}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Phone</div>
+                        <div class="info-value">${data.phone || 'Not provided'}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Department</div>
+                        <div class="info-value">${data.dept_name || 'N/A'}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Office Location</div>
+                        <div class="info-value">${data.office_location || 'Not provided'}</div>
+                    </div>
+                `;
+            }
+        }
+        
+        function populateEditForm(data) {
+            document.getElementById('editName').value = data.name;
+            document.getElementById('editEmail').value = data.email;
+            document.getElementById('editPhone').value = data.phone || '';
+            
+            if (userRole === 'admin') {
+                document.getElementById('editOffice').value = data.office_location || '';
+            }
+        }
+        
+        function showEditForm() {
+            document.getElementById('profileView').style.display = 'none';
+            document.getElementById('editForm').style.display = 'block';
+        }
+        
+        function cancelEdit() {
+            document.getElementById('profileView').style.display = 'block';
+            document.getElementById('editForm').style.display = 'none';
+            document.getElementById('updateMessage').innerHTML = '';
+        }
+        
+        document.getElementById('updateProfileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const updateData = {
+                name: document.getElementById('editName').value,
+                email: document.getElementById('editEmail').value,
+                phone: document.getElementById('editPhone').value,
+                currentEmail: userEmail
+            };
+            
+            if (userRole === 'admin') {
+                updateData.office_location = document.getElementById('editOffice').value;
+            }
+            
+            try {
+                const endpoint = userRole === 'student' 
+                    ? `${API_URL}/update-student-profile`
+                    : `${API_URL}/update-admin-profile`;
+                
+                const response = await fetch(endpoint, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(updateData)
+                });
+                
+                const messageDiv = document.getElementById('updateMessage');
+                
+                if (response.ok) {
+                    messageDiv.className = 'message success';
+                    messageDiv.textContent = '✅ Profile updated successfully!';
+                    
+                    // Update localStorage
+                    localStorage.setItem('userName', updateData.name);
+                    localStorage.setItem('userEmail', updateData.email);
+                    localStorage.setItem('userPhone', updateData.phone);
+                    
+                    // Reload profile
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 1500);
+                } else {
+                    const errorData = await response.json();
+                    messageDiv.className = 'message error';
+                    messageDiv.textContent = '❌ ' + (errorData.message || 'Update failed');
+                }
+            } catch (error) {
+                document.getElementById('updateMessage').className = 'message error';
+                document.getElementById('updateMessage').textContent = '❌ Could not connect to server';
+            }
+        });
+        
+        // Load profile on page load
+        window.addEventListener('DOMContentLoaded', loadProfile);
+    </script>
+</body>
+</html>
